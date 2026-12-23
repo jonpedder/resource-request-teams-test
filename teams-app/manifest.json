@@ -2,35 +2,35 @@
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
   "manifestVersion": "1.25",
   "version": "1.0.0",
-  "id": "5807da87-8f3c-420e-b25f-c6b1b05db2d5",
+  "id": "0d297f4c-d281-4536-98f5-1f4ad248098b",
   "developer": {
     "name": "Jon Pedder",
-    "websiteUrl": "https://jonpedder.github.io/resource-asset-management/",
-    "privacyUrl": "https://jonpedder.github.io/resource-asset-management/teams-privacy.html",
-    "termsOfUseUrl": "https://jonpedder.github.io/resource-asset-management/teams-terms.html"
+    "websiteUrl": "https://jonpedder.github.io/resource-request-teams-test/",
+    "privacyUrl": "https://jonpedder.github.io/resource-request-teams-test/teams-privacy.html",
+    "termsOfUseUrl": "https://jonpedder.github.io/resource-request-teams-test/teams-terms.html"
   },
   "name": {
-    "short": "Resource Request",
-    "full": "Resource Request System for Teams"
+    "short": "Resource Request Teams Test",
+    "full": "Resource Request System Teams Test"
   },
   "description": {
-    "short": "Access the Resource Request System in Microsoft Teams.",
-    "full": "View and manage resource requests using your authorized ArcGIS account. Available actions depend on your service permissions."
+    "short": "Test Teams sign-in for the Resource Request System.",
+    "full": "Test copy for Teams sign-in and session renewal. View resource requests with your authorized ArcGIS account. Edits and workflow changes are disabled."
   },
   "icons": { "outline": "outline.png", "color": "color.png" },
   "accentColor": "#003B5C",
   "staticTabs": [
     {
-      "entityId": "resource-request-teams",
-      "name": "Resource Request",
-      "contentUrl": "https://jonpedder.github.io/resource-asset-management/teams-host.html",
-      "websiteUrl": "https://jonpedder.github.io/resource-asset-management/index.html",
+      "entityId": "resource-request-teams-test",
+      "name": "Resource Request Test",
+      "contentUrl": "https://jonpedder.github.io/resource-request-teams-test/teams-host.html",
+      "websiteUrl": "https://jonpedder.github.io/resource-request-teams-test/index.html",
       "scopes": ["personal"]
     }
   ],
   "configurableTabs": [
     {
-      "configurationUrl": "https://jonpedder.github.io/resource-asset-management/teams-config.html",
+      "configurationUrl": "https://jonpedder.github.io/resource-request-teams-test/teams-config.html",
       "canUpdateConfiguration": false,
       "scopes": ["team"]
     }

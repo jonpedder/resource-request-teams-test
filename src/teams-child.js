@@ -1,4 +1,4 @@
-const signOutType = 'resource-assets:sign-out';
+const signOutType = 'resource-request-teams-test:sign-out';
 const portal = 'https://publicsafety.maps.arcgis.com/sharing/rest';
 const basePath = new URL('../', import.meta.url).pathname;
 const pagePaths = ['index.html', 'approval.html', 'settings.html'].map(name => `${basePath}${name}`);
@@ -12,8 +12,8 @@ export function isHostedPage() {
 
 export function assertHostedConfig(config) {
   if (isHostedPage() && (config.portalUrl.replace(/\/+$/, '') !== 'https://publicsafety.maps.arcgis.com' ||
-      config.oauthClientId !== '2eURPxapfMdaZiS7')) {
-    throw new Error('Teams authentication requires the production portal and OAuth client. Open Settings outside Teams and reset the settings.');
+      config.oauthClientId !== 'G9tYrHjSXKQSzQLi')) {
+    throw new Error('Teams authentication requires the test portal and OAuth client. Open Settings outside Teams and reset the settings.');
   }
 }
 

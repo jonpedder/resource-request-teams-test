@@ -1,6 +1,6 @@
 import { loadConfig } from './config.js';
 import { configureGate, showSignedIn, showSignedOut } from './auth-gate.js';
-import { assertHostedConfig, isHostedPage } from './teams-child.js';
+import { assertHostedConfig } from './teams-child.js';
 
 async function initialize() {
   const config = await loadConfig();
@@ -13,7 +13,7 @@ async function initialize() {
     portalUrl: config.portalUrl,
     popup: true,
     flowType: 'implicit',
-    authNamespace: isHostedPage() ? 'resource-assets-teams' : '/',
+    authNamespace: 'resource-request-teams-test',
     popupCallbackUrl: `${location.origin}${location.pathname.replace(/[^/]*$/, '')}oauth-callback.html`
   })]);
   const resource = `${config.portalUrl}/sharing`;

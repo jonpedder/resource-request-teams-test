@@ -1,5 +1,5 @@
 import { configureGate, showSignedIn as showGateSignedIn, showSignedOut as showGateSignedOut } from './auth-gate.js';
-import { assertHostedConfig, isHostedPage, notifyHostSignOut } from './teams-child.js';
+import { assertHostedConfig, notifyHostSignOut } from './teams-child.js';
 import { loadConfig } from './config.js?v=20261108-1';
 import { createLinkedRequest } from './request-saga.js?v=20261029-1';
 import { applyPresentation } from './presentation.js';
@@ -203,7 +203,7 @@ function toggleDrawer(open){$('requestsDrawer').classList.toggle('open',open);$(
 async function setupArcGIS() {
   const cfg=state.config; return new Promise((resolve,reject)=>window.require(['esri/WebMap','esri/views/MapView','esri/config','esri/identity/IdentityManager','esri/identity/OAuthInfo','esri/widgets/LayerList','esri/widgets/BasemapGallery','esri/widgets/Bookmarks','esri/widgets/Home','esri/widgets/Legend','esri/widgets/Expand','esri/widgets/Search','esri/layers/FeatureLayer','esri/layers/GraphicsLayer','esri/Graphic','esri/PopupTemplate','esri/popup/content/CustomContent','esri/rest/route','esri/rest/support/RouteParameters','esri/rest/support/FeatureSet','esri/rest/locator','esri/geometry/Point','esri/geometry/geometryEngine'], async (WebMap,MapView,esriConfig,IdentityManager,OAuthInfo,LayerList,BasemapGallery,Bookmarks,Home,Legend,Expand,Search,FeatureLayer,GraphicsLayer,Graphic,PopupTemplate,CustomContent,route,RouteParameters,FeatureSet,locator,Point,geometryEngine)=>{try{
     esriConfig.portalUrl=cfg.portalUrl;
-    if(cfg.oauthClientId && !cfg.oauthClientId.startsWith('NEW_')) IdentityManager.registerOAuthInfos([new OAuthInfo({appId:cfg.oauthClientId,portalUrl:cfg.portalUrl,popup:false,flowType:'implicit',authNamespace:isHostedPage()?'resource-assets-teams':'/',popupCallbackUrl:`${location.origin}${location.pathname.replace(/[^/]*$/,'')}oauth-callback.html`})]);
+    if(cfg.oauthClientId && !cfg.oauthClientId.startsWith('NEW_')) IdentityManager.registerOAuthInfos([new OAuthInfo({appId:cfg.oauthClientId,portalUrl:cfg.portalUrl,popup:false,flowType:'implicit',authNamespace:'resource-request-teams-test',popupCallbackUrl:`${location.origin}${location.pathname.replace(/[^/]*$/,'')}oauth-callback.html`})]);
 
     const showSignedOut=(message='')=>{showGateSignedOut(message);
       state.user=null;

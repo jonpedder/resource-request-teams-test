@@ -8,7 +8,7 @@ const read = path => readFile(new URL(path, root), 'utf8');
 test('Teams manifest and channel configuration both open the persistent host', async () => {
   const manifest = JSON.parse(await read('teams-app/manifest.json'));
   const config = await read('teams-config.html');
-  const base = 'https://jonpedder.github.io/resource-asset-management/';
+  const base = 'https://jonpedder.github.io/resource-request-teams-test/';
   assert.equal(manifest.staticTabs[0].contentUrl, `${base}teams-host.html`);
   assert.equal(manifest.configurableTabs[0].configurationUrl, `${base}teams-config.html`);
   assert.ok(config.includes(`contentUrl: '${base}teams-host.html'`));

@@ -27,7 +27,7 @@ test('preserves host authentication parameters and fragments on internal navigat
 test('notifies the host on sign-out and rejects conflicting hosted settings', () => {
   assert.equal(isHostedPage(), true);
   assert.equal(notifyHostSignOut(), true);
-  assert.deepEqual(messages[0], [{ type: 'resource-assets:sign-out' }, origin]);
-  assert.doesNotThrow(() => assertHostedConfig({ portalUrl: 'https://publicsafety.maps.arcgis.com/', oauthClientId: '2eURPxapfMdaZiS7' }));
-  assert.throws(() => assertHostedConfig({ portalUrl: 'https://other.example.test', oauthClientId: 'wrong' }), /production portal and OAuth client/);
+  assert.deepEqual(messages[0], [{ type: 'resource-request-teams-test:sign-out' }, origin]);
+  assert.doesNotThrow(() => assertHostedConfig({ portalUrl: 'https://publicsafety.maps.arcgis.com/', oauthClientId: 'G9tYrHjSXKQSzQLi' }));
+  assert.throws(() => assertHostedConfig({ portalUrl: 'https://other.example.test', oauthClientId: 'wrong' }), /test portal and OAuth client/);
 });

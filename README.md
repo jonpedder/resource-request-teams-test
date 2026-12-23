@@ -1,4 +1,14 @@
-# Resource Request System
+# Resource Request System — Teams sign-in test copy
+
+> **Test copy.** This repository is a copy of
+> [resource-asset-management](https://github.com/jonpedder/resource-asset-management)
+> used to test Teams sign-in and session renewal before changing production.
+> It is published at https://jonpedder.github.io/resource-request-teams-test/,
+> uses the ArcGIS **test** OAuth client, and reads live ArcGIS data. Edits,
+> Workflow Manager changes and workflow notifications are blocked by
+> `src/test-read-only.js`. Do not run the inherited `deployment/` scripts; they
+> target the production ArcGIS items and OAuth registration. See
+> [TEAMS_DEPLOYMENT.md](TEAMS_DEPLOYMENT.md) for setup and the Teams test plan.
 
 Clean rebuild of an ArcGIS EOC Resource Request System solution with Workflow Manager integration.
 

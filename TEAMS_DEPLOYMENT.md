@@ -1,47 +1,96 @@
-# Resource Request System in Microsoft Teams
+# Resource Request System Teams test
 
-The production app accesses ArcGIS services and can modify request and workflow
-records according to the signed-in user's permissions. Use an approved test
-account and follow organizational procedures.
+This repository tests the `teams-integrated-authorization` workflow on the
+Resource Request System before any change to production
+(`jonpedder/resource-asset-management`, which is unchanged). It is a fresh copy
+of production commit `8888451`, published at
+`https://jonpedder.github.io/resource-request-teams-test/`.
 
-## Before release
+## What differs from production
 
-1. Review the code and manifest. The owner approved the production privacy and
-   terms notices and developer details.
-2. Verify the existing production OAuth registration and preserve its current
-   redirects. The Teams handoff additionally needs the exact callback
-   `https://jonpedder.github.io/resource-asset-management/teams-oauth-callback.html`.
-   The standalone popup flow uses `oauth-callback.html`. The owner approved
-   adding both callbacks and confirmed they are present. Obtain explicit approval
-   before any further changes to a shared registration.
-3. Confirm the production rollback commit and review the Pages workflow.
-   Pushing `main` can automatically deploy the production site.
-4. The manifest includes `supportsChannelFeatures: tier1`, approved by the owner.
-   Private/shared channels and external-member access have not been tested.
-   Verify tenant policies and service permissions before using those scopes.
+| Area | Test copy |
+| --- | --- |
+| ArcGIS OAuth client | Test client `G9tYrHjSXKQSzQLi` (`app-config.json`, `src/teams-oauth.js`, `src/teams-child.js`) |
+| Teams app | New app ID `0d297f4c-d281-4536-98f5-1f4ad248098b`, named **Resource Request Teams Test** |
+| Browser storage | Own keys and SDK namespace (`resource-request-teams-test-*`), so it does not share sign-in or settings with production on `jonpedder.github.io` |
+| Data | Reads the live feature service and Workflow Manager. `src/test-read-only.js` blocks feature edits, Workflow Manager changes and workflow notifications. Expect an error if you try to submit, approve or advance a request |
+| Sign-in | Teams host renews the ArcGIS session (below) |
 
-## Install
+The inherited `deployment/` scripts target the production ArcGIS items and OAuth
+registration. Do not run them from this repository.
 
-1. After approval, create a ZIP containing only `teams-app/manifest.json`,
-   `teams-app/color.png`, and `teams-app/outline.png` at the archive root.
-2. In Teams, select **Apps**, **Manage your apps**, **Upload an app**, and
-   **Upload a custom app**. Choose the production ZIP, review the name and
-   permissions, and select **Add**. If upload is unavailable, contact the
-   Teams administrator; do not bypass policy.
-3. For an approved channel, select **+** at the top, choose **Resource Request**,
-   and select **Save**. Every user needs their own ArcGIS access; channel
-   membership does not grant service permissions.
+## Sign-in and session renewal
 
-## Validate
+The Teams tab opens `teams-host.html`, which signs in once with the ArcGIS
+authorization-code flow and passes the credential in memory to Operations,
+Approval and Settings.
 
-Test personal and standard-channel tabs in Teams desktop and browser, and test
-standalone browser sign-in. Check Operations, Approval, Settings, sign-out,
-refresh, and session expiry without submitting production changes. Opening
-Approval can update a request while verifying it, so use only a separately
-approved account and data. A separate Teams tab can require its own sign-in.
-Refresh or expiry can also require sign-in; persistence and private/shared
-channel support are not guaranteed. Record only sanitized results.
+- ArcGIS access tokens last 30 minutes. The host asks for a refresh token
+  limited to 12 hours (`refreshLifetimeMinutes = 720`, `expiration=720`), so
+  users sign in about once a day.
+- The host renews the access token 5 minutes before it expires. Because
+  browsers can delay timers in background tabs, it also checks when the tab
+  becomes visible, when Teams resumes the app and whenever a page asks for the
+  credential, and renews an expired token before deciding to sign out. If
+  ArcGIS cannot be reached it retries every minute.
+- The SDK sign-in state and the refresh token are saved in browser storage so a
+  reloaded or resumed tab restores without signing in. ArcGIS refusing the
+  refresh token signs the user out once. Signing out removes the saved state
+  and revokes the refresh token.
+- The host registers the Teams suspend and resume handlers so Teams desktop can
+  keep the app cached when switching tabs.
 
-If rollout fails, follow the approved rollback plan for the prior production
-commit and Teams app package. Shared `jonpedder.github.io` paths are not a
-security isolation boundary; ArcGIS service permissions remain authoritative.
+Storage risk: pages on `jonpedder.github.io` share one browser origin, so any
+page there could read the saved refresh token. The 12-hour limit and
+revocation on sign-out reduce, but do not remove, that risk.
+
+## Before installing (owner)
+
+1. Add these redirect URIs to the **test** OAuth registration
+   (`G9tYrHjSXKQSzQLi`). Keep its existing redirects:
+   - `https://jonpedder.github.io/resource-request-teams-test/teams-oauth-callback.html`
+   - `https://jonpedder.github.io/resource-request-teams-test/oauth-callback.html`
+   - `https://jonpedder.github.io/resource-request-teams-test/` (standalone use)
+   - `https://jonpedder.github.io/resource-request-teams-test/index.html`
+   - `https://jonpedder.github.io/resource-request-teams-test/approval.html`
+2. Confirm the test client's users can read the Resource Request feature
+   service and Workflow Manager item.
+
+## Install in Teams
+
+1. Use `Resource-Request-Teams-Test-v1.0.0.zip`, or zip `teams-app/manifest.json`,
+   `teams-app/color.png` and `teams-app/outline.png` with the files at the ZIP
+   root.
+2. In Teams, select **Apps** > **Manage your apps** > **Upload an app** >
+   **Upload a custom app**, choose the ZIP and select **Add**.
+3. Open **Resource Request Teams Test**, select **Sign in with ArcGIS**, and
+   confirm Operations opens.
+4. Optional: in a standard channel select **+**, choose the app and **Save**.
+   Each channel tab signs in separately.
+
+## Test plan
+
+Record the date, time, Teams client and result for each step.
+
+1. **Navigation**: move between Operations, Approval and Settings without
+   another sign-in.
+2. **Read-only**: try to submit or advance a request and confirm it is refused
+   with "Edits and workflow changes are disabled in this Teams test copy."
+   Approval normally saves a workflow status sync when it verifies a request,
+   so it may show the same message; that is expected here.
+3. **Tab switch**: switch to another Teams app and back after 5 minutes. The app
+   should still be open.
+4. **Long idle**: leave the app open but in the background for more than 30
+   minutes (an hour is better), then return. The app should stay open or
+   reload without the "Your session expired" screen. Repeat in Teams on the web
+   and Teams desktop; they keep separate storage.
+5. **Reload**: refresh the tab and confirm it restores without sign-in.
+6. **Sign out**: sign out from the app and confirm the sign-in screen returns
+   and a reload does not restore the session.
+
+If any step fails, note the time and the message shown; do not collect tokens
+or raw network logs.
+
+## Test results
+
+Not yet tested in Teams.

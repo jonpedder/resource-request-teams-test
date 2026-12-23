@@ -1,4 +1,4 @@
-export const CONFIG_OVERRIDE_KEY = 'ram-config-overrides-v2';
+export const CONFIG_OVERRIDE_KEY = 'resource-request-teams-test-config-overrides-v2';
 
 function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
 function merge(base, overrides) {

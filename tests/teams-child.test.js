@@ -28,6 +28,6 @@ test('notifies the host on sign-out and rejects conflicting hosted settings', ()
   assert.equal(isHostedPage(), true);
   assert.equal(notifyHostSignOut(), true);
   assert.deepEqual(messages[0], [{ type: 'resource-request-teams-test:sign-out' }, origin]);
-  assert.doesNotThrow(() => assertHostedConfig({ portalUrl: 'https://publicsafety.maps.arcgis.com/', oauthClientId: 'G9tYrHjSXKQSzQLi' }));
+  assert.doesNotThrow(() => assertHostedConfig({ portalUrl: 'https://publicsafety.maps.arcgis.com/', oauthClientId: 'G0v7gtANMj18q3sy' }));
   assert.throws(() => assertHostedConfig({ portalUrl: 'https://other.example.test', oauthClientId: 'wrong' }), /test portal and OAuth client/);
 });

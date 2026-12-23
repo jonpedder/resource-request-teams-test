@@ -1,4 +1,4 @@
-import { authenticateTeamsOAuth, restoreTeamsOAuthSession, storeTeamsRefreshSession, teamsOAuth } from "./teams-oauth.js?v=20261223-1";
+import { authenticateTeamsOAuth, restoreTeamsOAuthSession, storeTeamsRefreshSession, teamsOAuth } from "./teams-oauth.js?v=20261223-2";
 
 export async function initializeTeams() {
   if (window.self === window.top) return false;

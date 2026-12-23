@@ -10,7 +10,7 @@ of production commit `8888451`, published at
 
 | Area | Test copy |
 | --- | --- |
-| ArcGIS OAuth client | Test client `G9tYrHjSXKQSzQLi` (`app-config.json`, `src/teams-oauth.js`, `src/teams-child.js`) |
+| ArcGIS OAuth client | Test client `G0v7gtANMj18q3sy` (`app-config.json`, `src/teams-oauth.js`, `src/teams-child.js`) |
 | Teams app | New app ID `0d297f4c-d281-4536-98f5-1f4ad248098b`, named **Resource Request Teams Test** |
 | Browser storage | Own keys and SDK namespace (`resource-request-teams-test-*`), so it does not share sign-in or settings with production on `jonpedder.github.io` |
 | Data | Reads the live feature service and Workflow Manager. `src/test-read-only.js` blocks feature edits, Workflow Manager changes and workflow notifications. Expect an error if you try to submit, approve or advance a request |
@@ -47,7 +47,7 @@ revocation on sign-out reduce, but do not remove, that risk.
 ## Before installing (owner)
 
 1. Add these redirect URIs to the **test** OAuth registration
-   (`G9tYrHjSXKQSzQLi`). Keep its existing redirects:
+   (`G0v7gtANMj18q3sy`). Keep its existing redirects:
    - `https://jonpedder.github.io/resource-request-teams-test/teams-oauth-callback.html`
    - `https://jonpedder.github.io/resource-request-teams-test/oauth-callback.html`
    - `https://jonpedder.github.io/resource-request-teams-test/` (standalone use)

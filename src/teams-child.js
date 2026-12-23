@@ -12,7 +12,7 @@ export function isHostedPage() {
 
 export function assertHostedConfig(config) {
   if (isHostedPage() && (config.portalUrl.replace(/\/+$/, '') !== 'https://publicsafety.maps.arcgis.com' ||
-      config.oauthClientId !== 'G9tYrHjSXKQSzQLi')) {
+      config.oauthClientId !== 'G0v7gtANMj18q3sy')) {
     throw new Error('Teams authentication requires the test portal and OAuth client. Open Settings outside Teams and reset the settings.');
   }
 }

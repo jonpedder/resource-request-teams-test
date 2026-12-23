@@ -1,5 +1,5 @@
-import { initializeTeams, renewTeamsCredential, restoreTeamsCredential, signInToTeams } from './teams-auth.js?v=20261223-1';
-import { hasTeamsRefreshSession, revokeTeamsOAuthSession, teamsOAuth } from './teams-oauth.js?v=20261223-1';
+import { initializeTeams, renewTeamsCredential, restoreTeamsCredential, signInToTeams } from './teams-auth.js?v=20261223-2';
+import { hasTeamsRefreshSession, revokeTeamsOAuthSession, teamsOAuth } from './teams-oauth.js?v=20261223-2';
 import { createHostMessageHandler } from './teams-host-bridge.js?v=20261223-2';
 
 const identityStorageKey = 'resource-request-teams-test-identity-v1';

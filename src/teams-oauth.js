@@ -1,6 +1,6 @@
 export const teamsOAuth = Object.freeze({
   portalUrl: "https://publicsafety.maps.arcgis.com",
-  clientId: "G9tYrHjSXKQSzQLi",
+  clientId: "G0v7gtANMj18q3sy",
   redirectUri: "https://jonpedder.github.io/resource-request-teams-test/teams-oauth-callback.html"
 });
 

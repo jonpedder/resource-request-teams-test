@@ -93,4 +93,16 @@ or raw network logs.
 
 ## Test results
 
-Not yet tested in Teams.
+December 23, 2026, Teams desktop (Windows), personal app, test client
+`G0v7gtANMj18q3sy` (shown as "Test client id" on the ArcGIS sign-in page).
+
+| Time | Step | Result |
+| --- | --- | --- |
+| 12:15 | Install and sign in | Package uploaded and added. **Sign in with ArcGIS** opened the publicsafety.maps.arcgis.com popup; after sign-in Operations loaded 1000 resources. |
+| 12:16 | Navigation | Operations → Approval → Settings → Operations opened signed in each time. Pages briefly show their own "Sign in to continue" screen with the button disabled while they check the stored session, then open. |
+| 12:16 | Read-only | Approval showed "Edits and workflow changes are disabled in this Teams test copy." and offered no workflow actions. |
+| 12:21–12:28 | Tab switch | Switched to Chat for 6 minutes. Teams drops the unpinned app from the app bar, so it was reopened from **View more apps**; it restored signed in and reloaded data. |
+| 12:28 | Reload | **More actions** > **Reload app** restored the session without sign-in (Operations: OPERATIONAL, 1000 resources, updated 12:28:21 PM). |
+| 12:28– | Long idle | App left in the background (Chat open). Windows locked before 13:08, so the return check is pending. |
+| — | Teams on the web | Not yet run. |
+| — | Sign out | Not yet run. |

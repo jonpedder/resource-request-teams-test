@@ -1,4 +1,4 @@
-import { configureGate, showSignedIn as showGateSignedIn, showSignedOut as showGateSignedOut } from './auth-gate.js';
+import { configureGate, showSignedIn as showGateSignedIn, showSignedOut as showGateSignedOut } from './auth-gate.js?v=20261229-1';
 import { assertHostedConfig, notifyHostSignOut } from './teams-child.js';
 import { loadConfig } from './config.js?v=20261108-1';
 import { createLinkedRequest } from './request-saga.js?v=20261029-1';
